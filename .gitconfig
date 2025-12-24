@@ -1,0 +1,54 @@
+[user]
+	name = Halil Bilir
+	email = hbilir@gmail.com
+
+[alias]
+	st = status
+  s = status
+	rm = remove
+	df = diff --color
+	dfc = diff --cached
+	co = checkout
+	cm = commit -m
+	br = branch --sort=-committerdate
+	lga = log --branches --remotes --tags --graph --oneline --decorate
+        lol = log --graph --pretty=format:'%C(yellow)%h%Creset%C(cyan)%C(bold)%d%Creset %C(cyan)(%cr)%Creset %C(green)%ce%Creset %s'
+	edit = "!vim `git ls-files -m` -p"
+  unstage = reset HEAD --
+  uncommit = reset --soft HEAD~1
+  recommit = commit --amend --no-edit
+  ss = "!f() { git stash show -p stash@{$1}; }; f"
+  dft = difftool
+[color]
+	branch = auto
+	diff = auto
+	interactive = auto
+	status = auto
+[push]
+	default = current
+[core]
+	editor = nvim
+	excludesfile = /Users/halil/.gitignore_global
+[format]
+        pretty = format:%C(auto)%h%C(auto)% G? %C(auto)%>(12,trunc)%ad %C(auto,green)%<(7,trunc)%aN%C(auto,reset)%s%C(auto,red)% gD% D
+[gpg]
+	program = /opt/homebrew/bin/gpg
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+
+[diff]
+  tool = difftastic
+[difftool]
+  prompt = false
+[difftool "difftastic"]
+  cmd = difft "$LOCAL" "$REMOTE"
+  # Use a pager for large output, just like other git commands.
+[pager]
+  difftool = true
+[init]
+	defaultBranch = main
+[credential]
+	helper = store
